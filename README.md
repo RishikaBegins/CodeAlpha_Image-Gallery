@@ -1,10 +1,14 @@
-# Luminary — Premium Glassmorphism Image Gallery
+# 🖼️ Luminary — Premium Glassmorphism Image Gallery
 
 > A portfolio-quality, fully responsive image gallery built with pure HTML5, CSS3, and Vanilla JavaScript (ES6). No frameworks, no dependencies.
 
 ---
 
-## Features
+## 🌐 Live Demo
+
+https://luminaryimagegallery.netlify.app
+
+## ✨ Features
 
 ### Core Gallery
 
@@ -45,7 +49,7 @@
 
 ---
 
-## Folder Structure
+## 📁 Folder Structure
 
 ```
 ImageGallery/
@@ -61,7 +65,7 @@ ImageGallery/
 
 ---
 
-## Technologies Used
+## ⚙️ Technologies Used
 
 | Layer   | Technology          |
 | ------- | ------------------- |
@@ -73,7 +77,7 @@ ImageGallery/
 
 ---
 
-## Project Highlights
+## 💻 Project Highlights
 
 - **Zero dependencies** — every feature built from scratch in CSS and JS
 - **Contract-first data model** — images defined as plain objects; swap in a real API with one function change
