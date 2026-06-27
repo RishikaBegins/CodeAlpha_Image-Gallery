@@ -8,6 +8,8 @@
 
 https://luminaryimagegallery.netlify.app
 
+---
+
 ## ✨ Features
 
 ### Core Gallery
