@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A premium glassmorphism image gallery with category filters, lightbox, and search." />
+    <title>Luminary — Premium Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  </head>
+  <body>
+    <div class="bg-scene" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+      <div class="blob blob-5"></div>
+    </div>
+
+    <header class="navbar" role="banner">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="Luminary Gallery Home">
+          <svg
+            class="logo-icon"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true">
+            <circle
+              cx="16"
+              cy="16"
+              r="15"
+              stroke="url(#logoGrad)"
+              stroke-width="2" />
+            <path
+              d="M10 22 L16 10 L22 22"
+              stroke="url(#logoGrad)"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path
+              d="M12 18 H20"
+              stroke="url(#logoGrad)"
+              stroke-width="2"
+              stroke-linecap="round" />
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">Luminary</span>
+        </a>
+
+        <div class="search-wrap">
+          <label for="searchInput" class="sr-only">Search images</label>
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true">
+            <circle
+              cx="11"
+              cy="11"
+              r="7"
+              stroke="currentColor"
+              stroke-width="2" />
+            <line
+              x1="16.5"
+              y1="16.5"
+              x2="22"
+              y2="22"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search photos, tags, photographers…"
+            aria-label="Search images"
+            autocomplete="off" />
+          <button
+            class="search-clear"
+            id="searchClear"
+            aria-label="Clear search"
+            hidden>
+            <svg viewBox="0 0 24 24" fill="none">
+              <line
+                x1="18"
+                y1="6"
+                x2="6"
+                y2="18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round" />
+              <line
+                x1="6"
+                y1="6"
+                x2="18"
+                y2="18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav
+        class="filter-bar"
+        id="filterBar"
+        role="navigation"
+        aria-label="Category filters">
+        <div class="filter-inner">
+          <button
+            class="filter-btn active"
+            data-category="all"
+            aria-pressed="true">
+            All
+          </button>
+          <button
+            class="filter-btn"
+            data-category="nature"
+            aria-pressed="false">
+            Nature
+          </button>
+          <button
+            class="filter-btn"
+            data-category="travel"
+            aria-pressed="false">
+            Travel
+          </button>
+          <button
+            class="filter-btn"
+            data-category="technology"
+            aria-pressed="false">
+            Technology
+          </button>
+          <button
+            class="filter-btn"
+            data-category="architecture"
+            aria-pressed="false">
+            Architecture
+          </button>
+          <button class="filter-btn" data-category="food" aria-pressed="false">
+            Food
+          </button>
+          <button
+            class="filter-btn"
+            data-category="animals"
+            aria-pressed="false">
+            Animals
+          </button>
+          <button
+            class="filter-btn"
+            data-category="abstract"
+            aria-pressed="false">
+            Abstract
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="filter-btn active" data-category="all" data-mobile>
+          All
+        </button>
+        <button class="filter-btn" data-category="nature" data-mobile>
+          Nature
+        </button>
+        <button class="filter-btn" data-category="travel" data-mobile>
+          Travel
+        </button>
+        <button class="filter-btn" data-category="technology" data-mobile>
+          Technology
+        </button>
+        <button class="filter-btn" data-category="architecture" data-mobile>
+          Architecture
+        </button>
+        <button class="filter-btn" data-category="food" data-mobile>
+          Food
+        </button>
+        <button class="filter-btn" data-category="animals" data-mobile>
+          Animals
+        </button>
+        <button class="filter-btn" data-category="abstract" data-mobile>
+          Abstract
+        </button>
+      </div>
+    </header>
+
+    <main id="main" role="main">
+      <section class="hero-strip" aria-label="Gallery header">
+        <h1 class="hero-title">Explore the World</h1>
+        <p class="hero-sub">
+          Curated photography from talented creators around the globe
+        </p>
+        <div
+          class="image-counter"
+          id="imageCounter"
+          aria-live="polite"
+          aria-atomic="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect
+              x="3"
+              y="3"
+              width="7"
+              height="7"
+              rx="1"
+              stroke="currentColor"
+              stroke-width="2" />
+            <rect
+              x="14"
+              y="3"
+              width="7"
+              height="7"
+              rx="1"
+              stroke="currentColor"
+              stroke-width="2" />
+            <rect
+              x="3"
+              y="14"
+              width="7"
+              height="7"
+              rx="1"
+              stroke="currentColor"
+              stroke-width="2" />
+            <rect
+              x="14"
+              y="14"
+              width="7"
+              height="7"
+              rx="1"
+              stroke="currentColor"
+              stroke-width="2" />
+          </svg>
+          <span id="counterText">Loading…</span>
+        </div>
+      </section>
+
+      <section
+        class="recently-viewed"
+        id="recentlyViewedSection"
+        aria-label="Recently viewed"
+        hidden>
+        <h2 class="section-heading">Recently Viewed</h2>
+        <div class="recent-strip" id="recentStrip" role="list"></div>
+      </section>
+
+      <section class="gallery-section" aria-label="Image gallery">
+        <div class="gallery-grid" id="galleryGrid" role="list"></div>
+
+        <div
+          class="empty-state"
+          id="emptyState"
+          hidden
+          role="status"
+          aria-live="polite">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle
+              cx="32"
+              cy="32"
+              r="30"
+              stroke="url(#emptyGrad)"
+              stroke-width="2" />
+            <path
+              d="M20 40 Q32 20 44 40"
+              stroke="url(#emptyGrad)"
+              stroke-width="2"
+              stroke-linecap="round" />
+            <circle cx="24" cy="28" r="3" fill="url(#emptyGrad)" />
+            <circle cx="40" cy="28" r="3" fill="url(#emptyGrad)" />
+            <defs>
+              <linearGradient id="emptyGrad" x1="0" y1="0" x2="64" y2="64">
+                <stop offset="0%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <h3>No images found</h3>
+          <p>Try a different search term or category.</p>
+          <button class="btn-primary" id="resetBtn">Reset Gallery</button>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image viewer"
+      aria-hidden="true"
+      tabindex="-1">
+      <div class="lb-overlay" id="lbOverlay"></div>
+
+      <div class="lb-panel">
+        <button
+          class="lb-btn lb-close"
+          id="lbClose"
+          aria-label="Close lightbox">
+          <svg viewBox="0 0 24 24" fill="none">
+            <line
+              x1="18"
+              y1="6"
+              x2="6"
+              y2="18"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round" />
+            <line
+              x1="6"
+              y1="6"
+              x2="18"
+              y2="18"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none">
+            <polyline
+              points="15 18 9 12 15 6"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none">
+            <polyline
+              points="9 18 15 12 9 6"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="lb-image-wrap" id="lbImageWrap">
+          <div
+            class="lb-spinner"
+            id="lbSpinner"
+            aria-label="Loading image"
+            role="status"></div>
+          <img class="lb-image" id="lbImage" src="" alt="" draggable="false" />
+        </div>
+
+        <div class="lb-info">
+          <div class="lb-meta">
+            <span class="lb-category" id="lbCategory"></span>
+            <h2 class="lb-title" id="lbTitle"></h2>
+            <p class="lb-photographer" id="lbPhotographer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="8"
+                  r="4"
+                  stroke="currentColor"
+                  stroke-width="2" />
+                <path
+                  d="M4 20c0-4 3.6-7 8-7s8 3 8 7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+              </svg>
+              <span></span>
+            </p>
+            <div class="lb-tags" id="lbTags"></div>
+          </div>
+          <div class="lb-counter" id="lbCounter" aria-live="polite"></div>
+          <div class="lb-actions">
+            <button
+              class="lb-action-btn"
+              id="lbFav"
+              aria-label="Favourite image"
+              aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button
+              class="lb-action-btn"
+              id="lbShare"
+              aria-label="Copy image link">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="18"
+                  cy="5"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="2" />
+                <circle
+                  cx="6"
+                  cy="12"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="2" />
+                <circle
+                  cx="18"
+                  cy="19"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="2" />
+                <line
+                  x1="8.59"
+                  y1="13.51"
+                  x2="15.42"
+                  y2="17.49"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+                <line
+                  x1="15.41"
+                  y1="6.51"
+                  x2="8.59"
+                  y2="10.49"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+              </svg>
+            </button>
+            <button
+              class="lb-action-btn"
+              id="lbDownload"
+              aria-label="Download image">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <polyline
+                  points="7 10 12 15 17 10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <line
+                  x1="12"
+                  y1="15"
+                  x2="12"
+                  y2="3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+              </svg>
+            </button>
+            <button
+              class="lb-action-btn"
+              id="lbFullscreen"
+              aria-label="Toggle fullscreen">
+              <svg viewBox="0 0 24 24" fill="none">
+                <polyline
+                  points="15 3 21 3 21 9"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <polyline
+                  points="9 21 3 21 3 15"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <line
+                  x1="21"
+                  y1="3"
+                  x2="14"
+                  y2="10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+                <line
+                  x1="3"
+                  y1="21"
+                  x2="10"
+                  y2="14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lb-shortcuts" aria-hidden="true">
+        <kbd>←</kbd> Prev &nbsp; <kbd>→</kbd> Next &nbsp; <kbd>Esc</kbd> Close
+      </div>
+    </div>
+
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"></div>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top" hidden>
+      <svg viewBox="0 0 24 24" fill="none">
+        <polyline
+          points="18 15 12 9 6 15"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div
+      class="page-loader"
+      id="pageLoader"
+      role="status"
+      aria-label="Loading gallery">
+      <div class="loader-glass">
+        <div class="loader-ring"></div>
+        <span>Luminary</span>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
